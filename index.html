@@ -15,7 +15,7 @@ html,body{
 }
 canvas {
     margin:0;
-		//All these seem pointless but whatever
+		/*All these seem pointless but whatever*/
     image-rendering: optimizeSpeed;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-optimize-contrast;
@@ -24,6 +24,9 @@ canvas {
     -ms-interpolation-mode: nearest-neighbor;
 }
 
+var tempCanvas = document.createElement("canvas");
+var tempCtx = tempCanvas.getContext("2d");
+		
 .container
 {
   background: #000;
@@ -325,12 +328,25 @@ function pixelate(i) {
 		
 
 	//ctx.drawImage(icanvas, 0, 0, iw, ih, 0, 0, iw, ih);//debug see what's going on
-	ctx.putImageData(tinyData, 0,0);
+	tempCanvas.width = Math.ceil(pixelatedW);
+	tempCanvas.height = Math.ceil(pixelatedH);
+
+	tempCtx.putImageData(tinyData, 0, 0);
 	
 	// then draw that scaled image thumb back to fill canvas
 	// As smoothing is off the result will be pixelated
 	setSmooth(false);//Pixelated up-scaling
-	ctx.drawImage(canvas, nudgeX, nudgeY, pixelatedW, pixelatedH, dx, dy, w, h);
+	ctx.drawImage(
+	tempCanvas,
+	nudgeX,
+	nudgeY,
+	pixelatedW,
+	pixelatedH,
+	dx,
+	dy,
+	w,
+	h
+);
 	
 	// Clear out the working area
 	ctx.clearRect(0, 0, canvas.width, dy);
